@@ -2,7 +2,7 @@
 
 Receive signed GitHub webhooks, keep the original deliveries in NATS JetStream, and inspect them in a web dashboard. Each downstream service can consume and replay the events it needs on its own schedule.
 
-![Dashboard showing a sample repository's pushes, issues, pull requests, and workflow runs](glossary/site/screens/feed.webp)
+![Dashboard feed showing sample workflow, push, issue, and ping deliveries](glossary/site/screens/feed.webp)
 
 ## Run with Docker Compose
 
