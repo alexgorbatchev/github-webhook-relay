@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { expect, it } from "bun:test";
 import { render, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -16,6 +17,7 @@ it("shows stored events from the authenticated dashboard API", async () => {
       NATS_PASSWORD: "test-subscriber-only",
       DASHBOARD_PASSWORD: password,
       PORT: "0",
+      PUBLIC_DIRECTORY: resolve(import.meta.dir, "../.."),
     },
     connectNats: async () => ({
       api: createFakeJetStream({ messages: fixture_storedMessages }).api,
