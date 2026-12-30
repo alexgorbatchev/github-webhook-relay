@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@alexgorbatchev/dedent-string": "github:alexgorbatchev/dedent-string#420e211dabe009f04469619782c088c450e0bfa4",
-    "@alexgorbatchev/shadcn": "github:alexgorbatchev/shadcn#75aad92bc72866610e77fa27de365ea2a248af9c",
+    "@alexgorbatchev/shadcn": "github:alexgorbatchev/shadcn#9ba61b5696fba9297fef2a396d2a5818f31d78b9",
     "@base-ui/react": "^1.10.0",
     "@base-ui/utils": "0.6.0",
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
