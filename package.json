@@ -5,7 +5,7 @@
   "license": "MIT",
   "packageManager": "bun@1.5.0",
   "scripts": {
-    "build": "cd frontend && bun run rsbuild build",
+    "build": "bun frontend/build.ts",
     "receiver": "bun receiver/src/main.ts",
     "dashboard": "bun dashboard/src/main.ts",
     "test": "bun test receiver dashboard frontend",
@@ -41,7 +41,6 @@
   "devDependencies": {
     "@alexgorbatchev/typescript-ai-policy": "github:alexgorbatchev/typescript-ai-policy#c89246c09538b25e177d9184fa3a92d932f66615",
     "@rsbuild/core": "2.3.10",
-    "@rsbuild/plugin-react": "2.1.1",
     "@tailwindcss/postcss": "4.3.5",
     "@happy-dom/global-registrator": "^21.0.4",
     "@testing-library/react": "^16.3.3",
@@ -52,6 +51,7 @@
     "playwright": "1.66.1",
     "storybook": "11.1.0",
     "storybook-react-rsbuild": "4.1.0",
+    "postcss": "8.5.35",
     "bun-types": "1.5.0",
     "@types/three": "0.170.0",
     "ts-unused": "github:alexgorbatchev/ts-unused#9b2bb29d2ab3f9e354f13c7186b76ae0321e740c",

@@ -9,5 +9,5 @@
     "types": ["bun-types"],
     "noEmit": true
   },
-  "include": ["receiver/src", "dashboard/src", "frontend/src", "frontend/rsbuild.config.ts", "scripts", ".storybook"]
+  "include": ["receiver/src", "dashboard/src", "frontend/src", "frontend/build.ts", "scripts", ".storybook"]
 }
