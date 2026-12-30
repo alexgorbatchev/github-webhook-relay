@@ -1,0 +1,2 @@
+[test]
+preload = ["./scripts/testDom.ts", "./frontend/src/__tests__/helpers.ts"]

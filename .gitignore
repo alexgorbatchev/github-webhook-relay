@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.tmp/
+.cache/
+.state/
+.env
+.env.*
+!.env.example

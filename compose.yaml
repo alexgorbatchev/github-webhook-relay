@@ -1,0 +1,74 @@
+name: github-webhook-relay
+
+services:
+  nats:
+    image: nats:2.15.4-alpine
+    command: ["--config", "/etc/nats/relay.conf"]
+    restart: unless-stopped
+    environment:
+      NATS_ADMIN_PASSWORD: ${NATS_ADMIN_PASSWORD:?Set NATS_ADMIN_PASSWORD}
+      NATS_PUBLISHER_PASSWORD: ${NATS_PUBLISHER_PASSWORD:?Set NATS_PUBLISHER_PASSWORD}
+      NATS_SUBSCRIBER_PASSWORD: ${NATS_SUBSCRIBER_PASSWORD:?Set NATS_SUBSCRIBER_PASSWORD}
+    ports:
+      - "${RELAY_BIND:-127.0.0.1}:${NATS_PORT:-4222}:4222"
+    volumes:
+      - ./deploy/nats.conf:/etc/nats/relay.conf:ro
+      - nats-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8222/healthz?js-enabled-only=true"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  stream-init:
+    image: natsio/nats-box:0.20.2-nonroot
+    environment:
+      NATS_URL: nats://nats:4222
+      NATS_USER: admin
+      NATS_PASSWORD: ${NATS_ADMIN_PASSWORD:?Set NATS_ADMIN_PASSWORD}
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["nats stream info GITHUB >/dev/null 2>&1 || nats stream add GITHUB --config /etc/nats/stream.json"]
+    volumes:
+      - ./deploy/stream.json:/etc/nats/stream.json:ro
+    depends_on:
+      nats:
+        condition: service_healthy
+
+  receiver:
+    image: github-webhook-relay:local
+    pull_policy: never
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:?Set GITHUB_WEBHOOK_SECRET}
+      NATS_URL: nats://nats:4222
+      NATS_USER: publisher
+      NATS_PASSWORD: ${NATS_PUBLISHER_PASSWORD:?Set NATS_PUBLISHER_PASSWORD}
+    ports:
+      - "${RELAY_BIND:-127.0.0.1}:${RECEIVER_PORT:-8787}:8787"
+    depends_on:
+      stream-init:
+        condition: service_completed_successfully
+
+  dashboard:
+    image: github-webhook-relay:local
+    pull_policy: never
+    command: ["bun", "dashboard/src/main.ts"]
+    init: true
+    restart: unless-stopped
+    environment:
+      DASHBOARD_USER: ${DASHBOARD_USER:-relay}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?Set DASHBOARD_PASSWORD}
+      NATS_URL: nats://nats:4222
+      NATS_USER: subscriber
+      NATS_PASSWORD: ${NATS_SUBSCRIBER_PASSWORD:?Set NATS_SUBSCRIBER_PASSWORD}
+      EVENT_INDEX_CAPACITY: ${EVENT_INDEX_CAPACITY:-5000}
+    ports:
+      - "${RELAY_BIND:-127.0.0.1}:${DASHBOARD_PORT:-8788}:8788"
+    depends_on:
+      stream-init:
+        condition: service_completed_successfully
+
+volumes:
+  nats-data:

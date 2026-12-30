@@ -1,0 +1,14 @@
+{
+  "name": "GITHUB",
+  "subjects": ["github.>"],
+  "retention": "limits",
+  "storage": "file",
+  "num_replicas": 1,
+  "discard": "old",
+  "max_age": 2592000000000000,
+  "max_bytes": 1073741824,
+  "max_msgs": -1,
+  "max_msgs_per_subject": -1,
+  "max_msg_size": 8388608,
+  "duplicate_window": 86400000000000
+}

@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "types": ["bun-types"],
+    "noEmit": true
+  },
+  "include": ["receiver/src", "dashboard/src", "frontend/src", "frontend/rsbuild.config.ts", "scripts", ".storybook"]
+}

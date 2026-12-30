@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+dist
+coverage
+.tmp
+.cache
+.state
+.env*
+docs
+glossary
+
+# Docker build context
+**/node_modules
+**/dist

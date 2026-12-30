@@ -1,0 +1,31 @@
+{
+  "D01": {
+    "frontend/src/components/App.tsx": "91b676398510"
+  },
+  "F01": {
+    "frontend/src/components/EventFilters.tsx": "309be8845c1e"
+  },
+  "F02": {
+    "frontend/src/components/EventFeed.tsx": "be348618c363"
+  },
+  "F03": {
+    "frontend/src/components/PayloadSheet.tsx": "48a417e08e94"
+  },
+  "S01": {
+    "frontend/src/components/Subscribers.tsx": "6b23e923d253"
+  },
+  "S02": {
+    "frontend/src/components/StreamHealth.tsx": "bb67b0fbc846"
+  },
+  "V01": {
+    "frontend/src/components/Visuals.tsx": "152939e7e6ed",
+    "frontend/src/route.ts": "344b99165d9d"
+  },
+  "shared": {
+    "frontend/src/styles.css": "249bb148b4bb",
+    "frontend/src/main.tsx": "ab64eddd039c",
+    "frontend/src/components/App.tsx": "91b676398510",
+    "glossary/demo.ts": "93e08c8219cd",
+    "dashboard/src/__tests__/fixtures.ts": "3ce8c4c33fd3"
+  }
+}
